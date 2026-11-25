@@ -169,20 +169,18 @@ def create_zone(event_id):
 
 
 
-@main.route("/zone/<zone_id>", methods=["POST"])
+@main.route("/zone/<zone_id>/delete", methods=["POST"])
 @login_required
 def delete_zone(zone_id):
     
     zone = Zone.query.get_or_404(zone_id)
     
-    if not zone:
-        print("zone does not exist")
-        return redirect(url_for(request.referrer or "/"))
     try:
         db.session.delete(zone)
         db.session.commit()
         print("Successfully delete zone")
     except Exception as e:
+        db.session.rollback()
         print("Error could not delete zone")
 
     
