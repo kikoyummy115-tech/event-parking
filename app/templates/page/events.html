@@ -1,7 +1,7 @@
 {% extends "base.html" %} {% from 'components/event.html' import event_card with
 context %} {% block content %}
 
-<div class="px-4 mx-4 mt-4">
+<div class="px-4 mx-4">
   <form
     action="{{ url_for('main.get_events') }}"
     method="GET"
@@ -14,14 +14,14 @@ context %} {% block content %}
       placeholder="Search events by title or location..."
       class="input input-bordered w-full"
     />
-    <button type="submit" class="btn bg-blue-600 text-white">Search</button>
+    <button type="submit" class="btn bg-success text-white">Search</button>
     {% if search_query %}
     <a href="{{ url_for('main.get_events') }}" class="btn btn-ghost">Clear</a>
     {% endif %}
   </form>
 </div>
 
-<div class="p-4 m-4 grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-4">
+<div class="p-4 m-4 grid lg:grid-cols-2 grid-cols-1 gap-4">
   {% for event in events %} {{ event_card( id=event.id, title=event.title,
   image_url=event.image_url, location=event.location,
   start_date=event.start_date, end_date=event.end_date, time=event.time ) }} {%
@@ -49,7 +49,7 @@ context %} {% block content %}
       left_current=1, right_current=2) %} {% if page_num %}
       <a
         href="{{ url_for('main.get_events', page=page_num, q=search_query) }}"
-        class="join-item btn {{ 'btn-active btn-info' if page_num == pagination.page else '' }}"
+        class="join-item btn {{ 'btn-active btn-success' if page_num == pagination.page else '' }}"
       >
         {{ page_num }}
       </a>
@@ -77,7 +77,7 @@ context %} {% block content %}
 
   <!-- Hidden Checkbox + Centered Modal -->
   <input type="checkbox" id="my_modal_6" class="modal-toggle" />
-  <div class="modal" role="dialog">
+  <div class="modal lg:ml-20" role="dialog">
     <div class="modal-box w-11/12 max-w-4xl">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-bold">Create Course</h3>

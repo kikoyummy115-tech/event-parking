@@ -1,7 +1,7 @@
 {% macro event_card(id, title, image_url, location, start_date, end_date, time)
 %}
 
-<div class="card bg-base-100 w-90 shadow-sm group relative hover:opacity-80">
+<div class="card bg-base-100 w-100 shadow-sm group relative hover:opacity-80">
   {% if current_user.is_authenticated and current_user.role == 'host' %}
 
   <div
@@ -40,10 +40,31 @@
       time.strftime('%I:%M %p') }}
     </p>
 
-    <div class="card-actions justify-end">
+    <div class="card-actions grid grid-cols-4">
       <a
         href="{{ url_for('main.event', event_id=id)}}"
-        class="btn btn-sm btn-info btn-outline group-hover:outline-none"
+        class="btn btn-sm btn-warning btn-outline group-hover:outline-none hover:text-white"
+      >
+        Participates
+      </a>
+
+      <a
+        href="{{ url_for('main.event', event_id=id)}}"
+        class="btn btn-sm btn-primary btn-outline group-hover:outline-none hover:text-white"
+      >
+        Vendor
+      </a>
+
+      <a
+        href="{{ url_for('main.event', event_id=id)}}"
+        class="btn btn-sm btn-success btn-outline group-hover:outline-none hover:text-white"
+      >
+        Volunteer
+      </a>
+
+      <a
+        href="{{ url_for('main.event', event_id=id)}}"
+        class="btn btn-sm btn-outline group-hover:outline-none"
       >
         Overview
       </a>

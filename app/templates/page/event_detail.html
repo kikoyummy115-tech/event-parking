@@ -21,7 +21,7 @@ context %} {% block content %}
             href="{{ event.location_link }}"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-outline btn-info text-white"
+            class="btn btn-outline btn-success text-white"
           >
             Get Location In Google</a
           >
@@ -101,7 +101,7 @@ context %} {% block content %}
 
 <!-- Hidden Checkbox + Centered Modal -->
 <input type="checkbox" id="my_modal_6" class="modal-toggle" />
-<div class="modal" role="dialog">
+<div class="modal lg:ml-20" role="dialog">
   <div class="modal-box w-11/12 max-w-4xl">
     <div class="flex items-center justify-between mb-4">
       <h3 class="text-lg font-bold">Create Course</h3>
@@ -183,19 +183,19 @@ context %} {% block content %}
     <label class="modal-backdrop" for="my_modal_6">Close</label>
   </div>
 </div>
-{% endblock %} {% block ai_chat %}
-
+{% endblock %}{% block ai_chat %}
 <!-- 1. AI Chat Popup Window (Hidden by default) -->
 <div
   id="ai-chat-box"
-  class="hidden fixed bottom-24 right-6 w-80 sm:w-96 bg-base-100 shadow-2xl rounded-2xl border border-base-300 z-50 flex flex-col overflow-hidden"
+  class="hidden fixed bottom-24 left-6 w-96 bg-base-100 shadow-2xl rounded-2xl border border-base-300 z-50 flex flex-col overflow-hidden"
 >
   <!-- Chat Header -->
-  <div class="bg-blue-600 text-white p-4 flex justify-between items-center">
-    <div class="flex items-center gap-2">
-      <span class="font-bold">EventKH AI Assistant</span>
-    </div>
-    <button onclick="toggleChat()" class="btn btn-sm btn-circle btn-ghost">
+  <div class="bg-success p-3 text-white flex justify-between items-center">
+    <span class="font-semibold text-sm">AI Assistant</span>
+    <button
+      onclick="toggleChat()"
+      class="btn btn-sm btn-circle btn-ghost text-white"
+    >
       ✕
     </button>
   </div>
@@ -203,11 +203,20 @@ context %} {% block content %}
   <!-- Chat Messages Area -->
   <div
     id="chat-messages"
-    class="p-4 h-72 overflow-y-auto flex flex-col gap-2 bg-base-200"
+    data-ai-avatar="{{ url_for('static', filename='image/ai.png') }}"
+    class="p-4 h-72 w-full overflow-y-auto flex flex-col gap-2 bg-base-200"
   >
     <!-- AI Greeting -->
     <div class="chat chat-start">
-      <div class="chat-bubble chat-bubble-info text-white text-sm">
+      <div class="chat-image avatar">
+        <div class="w-8 rounded-full">
+          <img
+            src="{{ url_for('static', filename='image/ai.png') }}"
+            alt="AI Avatar"
+          />
+        </div>
+      </div>
+      <div class="chat-bubble chat-bubble-success text-white text-sm">
         Hi! Ask me anything.
       </div>
     </div>
@@ -225,7 +234,7 @@ context %} {% block content %}
       class="input input-bordered input-sm flex-1 focus:outline-none"
       required
     />
-    <button type="submit" class="btn bg-blue-600 text-white btn-sm">
+    <button type="submit" class="btn btn-success btn-outline btn-sm">
       Send
     </button>
   </form>
@@ -234,10 +243,14 @@ context %} {% block content %}
 <!-- 2. Single Floating AI Chat Button -->
 <button
   onclick="toggleChat()"
-  class="btn btn-lg btn-info btn-circle fixed bottom-6 right-6 shadow-lg z-50"
+  class="btn btn-lg btn-circle btn-success fixed bottom-10 left-6 shadow-lg z-50 p-0 overflow-hidden"
   aria-label="Open AI Chat"
 >
-  AI
+  <img
+    src="{{ url_for('static', filename='image/ai.png') }}"
+    alt="AI Chat"
+    class="w-full h-full object-cover"
+  />
 </button>
 
 <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>

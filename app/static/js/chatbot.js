@@ -1,6 +1,7 @@
 const chatBox = document.getElementById("ai-chat-box");
 const chatMessages = document.getElementById("chat-messages");
 const chatInput = document.getElementById("chat-input");
+const aiAvatarUrl = chatMessages.dataset.aiAvatar;
 
 let conversationId = null;
 
@@ -73,7 +74,7 @@ function appendMessage(text, sender) {
   bubble.className =
     sender === "user"
       ? "chat-bubble text-sm"
-      : "chat-bubble chat-bubble-primary text-sm";
+      : "chat-bubble chat-bubble-success text-white text-sm";
 
   // textContent prevents HTML injection
   bubble.textContent = text;

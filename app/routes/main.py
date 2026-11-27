@@ -11,9 +11,13 @@ import cloudinary.uploader
 main = Blueprint("main", __name__)
 
 
-@main.route('/')
-def index():
-    return redirect(url_for('main.get_events'))
+
+@main.route('/', methods=['GET'])
+def explore_events():
+    latest_events = Event.query.order_by(Event.id.desc()).limit(3).all()
+    return render_template("page/explore.html", events=latest_events)
+
+
 
 
 @main.route("/events", methods=["GET"])
@@ -21,7 +25,7 @@ def index():
 def get_events():
     search_query = request.args.get("q", "").strip()
     page = request.args.get("page", 1, type=int)
-    per_page = 3
+    per_page = 18
     
     query = Event.query.order_by(Event.start_date.desc())
     
