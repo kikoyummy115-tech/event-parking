@@ -1,7 +1,7 @@
 {% from 'components/event.html' import event_card with context %}
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -50,22 +50,8 @@
       }
     </style>
   </head>
-  <body class="bg-[#fafbfb] text-slate-800 antialiased">
-    <!-- Flash Messages Toast -->
-    {#
-    <div class="fixed top-4 right-4 z-50">
-      {% with messages = get_flashed_messages(with_categories=true) %}
-      <div id="toast-container" class="flex flex-col gap-2">
-        {% for category, message in messages %}
-        <div class="toast-card alert alert-{{ category }} shadow-md">
-          <span>{{ message }}</span>
-        </div>
-        {% endfor %}
-      </div>
-      {% endwith %}
-    </div>
-    #}
 
+  <body class="bg-[#fafbfb] text-slate-800 antialiased">
     <!-- ================= NAVBAR ================= -->
     <header class="border-b border-slate-200/80 bg-white sticky top-0 z-40">
       <div
@@ -81,59 +67,71 @@
           >
             sj
           </div>
-          <span class="font-extrabold text-xl tracking-tight text-slate-900"
-            >SmakJit</span
-          >
+          <span class="font-extrabold text-xl tracking-tight text-slate-900">
+            SmakJit
+          </span>
         </a>
 
-        <!-- Desktop Navigation Links -->
+        <!-- Desktop Navigation -->
         <nav
           class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600"
         >
           <a
             href="{{ url_for('main.get_events') }}"
             class="hover:text-slate-900 transition-colors"
-            >Browse Events</a
           >
-          <a href="#ecosystem" class="hover:text-slate-900 transition-colors"
-            >For Vendors</a
-          >
-          <a href="#ecosystem" class="hover:text-slate-900 transition-colors"
-            >For Volunteers</a
-          >
+            {{ _('Browse Events') }}
+          </a>
+
+          <a href="#ecosystem" class="hover:text-slate-900 transition-colors">
+            {{ _('For Vendors') }}
+          </a>
+
+          <a href="#ecosystem" class="hover:text-slate-900 transition-colors">
+            {{ _('For Volunteers') }}
+          </a>
         </nav>
 
         <!-- Right Action Items -->
+        {% if current_user.is_authenticated %}
 
-        {% if current_user.username %}
         <div class="flex items-center gap-5">
-          <a>Dashboard</a>
+          <a href="#" class="text-sm font-semibold"> {{ _('Dashboard') }} </a>
+
           <img
-            src="{% if  current_user.img_url == None%}
-                {{ url_for('static', filename='image/profile.png' ) }}
+            src="{% if current_user.img_url == None %}
+                {{ url_for('static', filename='image/profile.png') }}
               {% else %}
-                {{ current_user.img_url}}
+                {{ current_user.img_url }}
               {% endif %}"
             class="h-10 w-10 shrink-0 rounded-full"
-            alt="profile"
-          />{% else %}
-          <div class="flex items-center gap-5">
-            <button class="text-slate-600 hover:text-slate-900">
-              <span class="material-symbols-outlined text-[22px]">search</span>
-            </button>
-            <a
-              href="{{ url_for('auth.login')}}"
-              class="text-sm font-semibold text-slate-700 hover:text-slate-900"
-            >
-              Log In
-            </a>
-            <a
-              href="{{ url_for('auth.register')}}"
-              class="btn brand-teal text-white border-none rounded-lg px-5 min-h-[38px] h-[38px] text-xs font-semibold capitalize shadow-sm"
-            >
-              Sign Up
-            </a>
-          </div>
+            alt="{{ _('Profile picture') }}"
+          />
+        </div>
+
+        {% else %}
+
+        <div class="flex items-center gap-5">
+          <button
+            class="text-slate-600 hover:text-slate-900"
+            aria-label="{{ _('Search') }}"
+          >
+            <span class="material-symbols-outlined text-[22px]">search</span>
+          </button>
+
+          <a
+            href="{{ url_for('auth.login')}}"
+            class="text-sm font-semibold text-slate-700 hover:text-slate-900"
+          >
+            {{ _('Log In') }}
+          </a>
+
+          <a
+            href="{{ url_for('auth.register')}}"
+            class="btn brand-teal text-white border-none rounded-lg px-5 min-h-[38px] h-[38px] text-xs font-semibold capitalize shadow-sm"
+          >
+            {{ _('Sign Up') }}
+          </a>
         </div>
         {% endif %}
       </div>
@@ -154,9 +152,10 @@
             <p
               class="text-xs uppercase tracking-wider text-slate-500 mt-2 font-medium"
             >
-              Events Hosted
+              {{ _('Events Hosted') }}
             </p>
           </div>
+
           <div>
             <p
               class="font-serif-title text-4xl lg:text-5xl font-bold text-slate-900"
@@ -166,9 +165,10 @@
             <p
               class="text-xs uppercase tracking-wider text-slate-500 mt-2 font-medium"
             >
-              Volunteers Active
+              {{ _('Volunteers Active') }}
             </p>
           </div>
+
           <div>
             <p
               class="font-serif-title text-4xl lg:text-5xl font-bold text-slate-900"
@@ -178,7 +178,7 @@
             <p
               class="text-xs uppercase tracking-wider text-slate-500 mt-2 font-medium"
             >
-              Vendors Registered
+              {{ _('Vendors Registered') }}
             </p>
           </div>
         </div>
@@ -189,25 +189,26 @@
         <div
           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 mb-8"
         >
-          Now Live: Version 2.0
+          {{ _('Now Live: Version 2.0') }}
         </div>
 
         <h1
           class="font-serif-title text-5xl md:text-6xl lg:text-7xl font-bold text-slate-900 tracking-tight leading-none mb-3"
         >
-          Connect. Volunteer.
+          {{ _('Connect. Volunteer.') }}
         </h1>
+
         <h2
           class="font-serif-title text-5xl md:text-6xl lg:text-7xl font-bold brand-cyan tracking-tight mb-8"
         >
-          Exhibit.
+          {{ _('Exhibit.') }}
         </h2>
 
         <p
           class="text-base md:text-lg text-slate-700 font-medium max-w-2xl mx-auto leading-relaxed mb-10"
         >
-          The all-in-one platform for event hosts, volunteers, and vendors.
-          Streamlining registration, management, and booking.
+          {{ _('The all-in-one platform for event hosts, volunteers, and
+          vendors. Streamlining registration, management, and booking.') }}
         </p>
 
         <div class="flex items-center justify-center gap-4">
@@ -215,13 +216,14 @@
             href="#events"
             class="btn brand-teal text-white border-none rounded-lg px-6 h-11 min-h-[44px] text-sm font-medium shadow-sm"
           >
-            Find Events
+            {{ _('Find Events') }}
           </a>
+
           <a
             href="{{ url_for('auth.register')}}"
             class="btn btn-outline border-slate-300 hover:border-slate-400 bg-white text-slate-700 hover:bg-slate-50 rounded-lg px-6 h-11 min-h-[44px] text-sm font-medium"
           >
-            Host an Event
+            {{ _('Host an Event') }}
           </a>
         </div>
       </section>
@@ -232,11 +234,12 @@
           <h2
             class="font-serif-title text-3xl md:text-4xl font-bold text-slate-900 mb-3"
           >
-            Built for the entire ecosystem
+            {{ _('Built for the entire ecosystem') }}
           </h2>
+
           <p class="text-slate-500 text-sm">
-            Whether you want to support a local cause, sell custom merch, or
-            coordinate thousands of attendees.
+            {{ _('Whether you want to support a local cause, sell custom merch,
+            or coordinate thousands of attendees.') }}
           </p>
         </div>
 
@@ -253,19 +256,23 @@
                   >schedule</span
                 >
               </div>
+
               <span
                 class="text-[11px] font-bold uppercase tracking-wider text-rose-500 block mb-2"
-                >Join Events</span
               >
+                {{ _('Join Events') }}
+              </span>
+
               <h3
                 class="font-serif-title text-2xl font-bold text-slate-900 mb-3"
               >
-                For Volunteers
+                {{ _('For Volunteers') }}
               </h3>
+
               <p class="text-xs text-slate-600 leading-relaxed">
-                Browse and join top-tier community events. Easily track your
-                volunteer hours, coordinates roles, and earn unique digital
-                operational badges.
+                {{ _('Browse and join top-tier community events. Easily track
+                your volunteer hours, coordinate roles, and earn unique digital
+                operational badges.') }}
               </p>
             </div>
           </div>
@@ -282,19 +289,23 @@
                   >shopping_cart</span
                 >
               </div>
+
               <span
                 class="text-[11px] font-bold uppercase tracking-wider text-rose-500 block mb-2"
-                >Exhibit & Sell</span
               >
+                {{ _('Exhibit & Sell') }}
+              </span>
+
               <h3
                 class="font-serif-title text-2xl font-bold text-slate-900 mb-3"
               >
-                For Vendors
+                {{ _('For Vendors') }}
               </h3>
+
               <p class="text-xs text-slate-600 leading-relaxed">
-                Discover upcoming festivals, book highly visible booth spots,
-                process operations, and manage inventory within our interactive
-                floor plan mapper.
+                {{ _('Discover upcoming festivals, book highly visible booth
+                spots, process operations, and manage inventory within our
+                interactive floor plan mapper.') }}
               </p>
             </div>
           </div>
@@ -311,36 +322,42 @@
                   >settings</span
                 >
               </div>
+
               <span
                 class="text-[11px] font-bold uppercase tracking-wider text-rose-500 block mb-2"
-                >Organize</span
               >
+                {{ _('Organize') }}
+              </span>
+
               <h3
                 class="font-serif-title text-2xl font-bold text-slate-900 mb-3"
               >
-                For Event Hosts
+                {{ _('For Event Hosts') }}
               </h3>
+
               <p class="text-xs text-slate-600 leading-relaxed">
-                Build highly customizable landing pages, manage volunteer
+                {{ _('Build highly customizable landing pages, manage volunteer
                 scheduling, handle vendor slot layouts, and review direct
-                financial metrics & reports.
+                financial metrics and reports.') }}
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================= SIMPLE AS 1, 2, 3 SECTION ================= -->
+      <!-- ================= SIMPLE AS 1, 2, 3 ================= -->
       <section class="bg-[#ecf3f2] py-20 border-y border-slate-200/60">
         <div class="max-w-6xl mx-auto px-6">
           <div class="text-center max-w-xl mx-auto mb-16">
             <h2
               class="font-serif-title text-3xl md:text-4xl font-bold text-slate-900 mb-2"
             >
-              Simple as 1, 2, 3
+              {{ _('Simple as 1, 2, 3') }}
             </h2>
+
             <p class="text-slate-500 text-sm">
-              We take the administrative clutter out of your events pipeline.
+              {{ _('We take the administrative clutter out of your events
+              pipeline.') }}
             </p>
           </div>
 
@@ -351,12 +368,15 @@
                 class="font-serif-title text-4xl font-bold text-slate-700 block mb-3"
                 >01</span
               >
+
               <h3 class="text-base font-bold text-[#0d8b99] mb-2">
-                Browse Events
+                {{ _('Browse Events') }}
               </h3>
+
               <p class="text-xs text-slate-600 leading-relaxed">
-                Filter through thousands of festivals, markets, and conferences
-                matching your exact location or category specs.
+                {{ _('Filter through thousands of festivals, markets, and
+                conferences matching your exact location or category
+                specifications.') }}
               </p>
             </div>
 
@@ -366,12 +386,14 @@
                 class="font-serif-title text-4xl font-bold text-slate-700 block mb-3"
                 >02</span
               >
+
               <h3 class="text-base font-bold text-[#0d8b99] mb-2">
-                Sign Up or Book
+                {{ _('Sign Up or Book') }}
               </h3>
+
               <p class="text-xs text-slate-600 leading-relaxed">
-                Instantly sign up for custom volunteer shifts or secure premium
-                vendor booth locations directly from our grid map.
+                {{ _('Instantly sign up for custom volunteer shifts or secure
+                premium vendor booth locations directly from our grid map.') }}
               </p>
             </div>
 
@@ -381,19 +403,21 @@
                 class="font-serif-title text-4xl font-bold text-slate-700 block mb-3"
                 >03</span
               >
+
               <h3 class="text-base font-bold text-[#0d8b99] mb-2">
-                Show Up and Shine
+                {{ _('Show Up and Shine') }}
               </h3>
+
               <p class="text-xs text-slate-600 leading-relaxed">
-                Manage everything via our consolidated organizer portal. Your
-                dashboard updates statuses in real time.
+                {{ _('Manage everything via our consolidated organizer portal.
+                Your dashboard updates statuses in real time.') }}
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================= UPCOMING EVENTS SECTION ================= -->
+      <!-- ================= UPCOMING EVENTS ================= -->
       <section id="events" class="max-w-6xl mx-auto px-6 py-20">
         <div
           class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4"
@@ -402,42 +426,50 @@
             <h2
               class="font-serif-title text-3xl md:text-4xl font-bold text-slate-900 mb-2"
             >
-              Upcoming Events Near You
+              {{ _('Upcoming Events Near You') }}
             </h2>
+
             <p class="text-slate-500 text-sm">
-              Secure your opportunity before slots fill up.
+              {{ _('Secure your opportunity before slots fill up.') }}
             </p>
           </div>
+
           <a
             href="{{ url_for('main.get_events') }}"
             class="btn btn-outline border-slate-300 text-slate-700 rounded-lg text-xs font-semibold h-9 min-h-[36px] px-4 self-start md:self-auto"
           >
-            View All Events
+            {{ _('View All Events') }}
           </a>
         </div>
+
         <div class="p-4 m-4 grid lg:grid-cols-2 grid-cols-1 gap-4">
           {% for event in events %} {{ event_card( id=event.id,
           title=event.title, image_url=event.image_url, location=event.location,
           start_date=event.start_date, end_date=event.end_date, time=event.time
           ) }} {% else %}
+
           <div class="col-span-full text-center py-10 text-gray-500">
-            No events found{% if search_query %} matching "{{ search_query }}"{%
-            endif %}. {% endfor %}
+            {{ _('No events found') }} {% if search_query %} {{ _('matching') }}
+            "{{ search_query }}" {% endif %}.
           </div>
+
+          {% endfor %}
         </div>
       </section>
 
-      <!-- ================= TESTIMONIALS SECTION ================= -->
+      <!-- ================= TESTIMONIALS ================= -->
       <section class="bg-[#ecf3f2] py-20 border-t border-slate-200/60">
         <div class="max-w-6xl mx-auto px-6">
           <div class="text-center max-w-xl mx-auto mb-16">
             <h2
               class="font-serif-title text-3xl md:text-4xl font-bold text-slate-900 mb-2"
             >
-              Loved by coordinators and partners
+              {{ _('Loved by coordinators and partners') }}
             </h2>
+
             <p class="text-slate-500 text-sm">
-              Don't take our word for it. Here is what our active users say.
+              {{ _("Don't take our word for it. Here is what our active users
+              say.") }}
             </p>
           </div>
 
@@ -447,13 +479,16 @@
               class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200/60 flex flex-col justify-between"
             >
               <p class="text-xs text-slate-600 leading-relaxed mb-6">
-                "Signing up for weekend shifts at Waterloo Park was flawless.
-                The hour tracking worked automatically and I earned my community
-                leader badge in 2 weeks!"
+                {{ _('Signing up for weekend shifts at Waterloo Park was
+                flawless. The hour tracking worked automatically and I earned my
+                community leader badge in 2 weeks!') }}
               </p>
+
               <div>
                 <p class="text-xs font-bold text-slate-900">Marcus Vance</p>
-                <p class="text-[11px] text-slate-500">Active Volunteer</p>
+                <p class="text-[11px] text-slate-500">
+                  {{ _('Active Volunteer') }}
+                </p>
               </div>
             </div>
 
@@ -462,13 +497,16 @@
               class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200/60 flex flex-col justify-between"
             >
               <p class="text-xs text-slate-600 leading-relaxed mb-6">
-                "Securing booth space used to require 30 emails and snail-mail
-                checks. With BoothSpot, I mapped out and paid for my 10x10 spot
-                in under 3 minutes."
+                {{ _('Securing booth space used to require 30 emails and
+                snail-mail checks. With BoothSpot, I mapped out and paid for my
+                10x10 spot in under 3 minutes.') }}
               </p>
+
               <div>
                 <p class="text-xs font-bold text-slate-900">Elena Rostova</p>
-                <p class="text-[11px] text-slate-500">Merchandise Vendor</p>
+                <p class="text-[11px] text-slate-500">
+                  {{ _('Merchandise Vendor') }}
+                </p>
               </div>
             </div>
 
@@ -477,14 +515,15 @@
               class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200/60 flex flex-col justify-between"
             >
               <p class="text-xs text-slate-600 leading-relaxed mb-6">
-                "Coordinating 400 volunteers and 90 food trucks across Austin
-                used to be my biggest operational headache. Now it's easily
-                managed in one simple window."
+                {{ _('Coordinating 400 volunteers and 90 food trucks across
+                Austin used to be my biggest operational headache. Now it is
+                easily managed in one simple window.') }}
               </p>
+
               <div>
                 <p class="text-xs font-bold text-slate-900">Sheryl King</p>
                 <p class="text-[11px] text-slate-500">
-                  Director, Austin Events Co.
+                  {{ _('Director, Austin Events Co.') }}
                 </p>
               </div>
             </div>
@@ -492,23 +531,25 @@
         </div>
       </section>
 
-      <!-- ================= CALL TO ACTION (CTA) ================= -->
+      <!-- ================= CALL TO ACTION ================= -->
       <section class="bg-[#9db5b2] py-20 text-center px-6">
         <div class="max-w-2xl mx-auto">
           <h2
             class="font-serif-title text-3xl md:text-4xl font-bold text-slate-900 mb-3"
           >
-            Ready to get started?
+            {{ _('Ready to get started?') }}
           </h2>
+
           <p class="text-xs md:text-sm text-slate-700 mb-8 max-w-lg mx-auto">
-            Join thousands of hosts, volunteers, and vendors setting up premium
-            community experiences today.
+            {{ _('Join thousands of hosts, volunteers, and vendors setting up
+            premium community experiences today.') }}
           </p>
+
           <a
             href="{{ url_for('auth.register') if 'auth.register' in url_map else '#' }}"
             class="btn brand-teal text-white border-none rounded-lg px-8 h-11 min-h-[44px] text-xs font-semibold shadow-sm"
           >
-            Create Your Account
+            {{ _('Create Your Account') }}
           </a>
         </div>
       </section>
@@ -528,98 +569,114 @@
               >
                 sj
               </div>
-              <span class="font-bold text-lg tracking-tight">Smak Jit</span>
+
+              <span class="font-bold text-lg tracking-tight"> Smak Jit </span>
             </div>
+
             <p class="text-xs text-gray-300 leading-relaxed max-w-xs">
-              Streamlining event operations for volunteers, vendors, and
-              organizers worldwide.
+              {{ _('Streamlining event operations for volunteers, vendors, and
+              organizers worldwide.') }}
             </p>
           </div>
 
-          <!-- Platform Column -->
+          <!-- Platform -->
           <div>
             <h4
               class="text-xs font-bold uppercase tracking-wider text-white/90 mb-4"
             >
-              Platform
+              {{ _('Platform') }}
             </h4>
+
             <ul class="space-y-2 text-xs text-gray-300">
               <li>
-                <a href="#events" class="hover:text-white transition-colors"
-                  >Find Events</a
-                >
+                <a href="#events" class="hover:text-white transition-colors">
+                  {{ _('Find Events') }}
+                </a>
               </li>
+
               <li>
-                <a href="#ecosystem" class="hover:text-white transition-colors"
-                  >For Vendors</a
-                >
+                <a href="#ecosystem" class="hover:text-white transition-colors">
+                  {{ _('For Vendors') }}
+                </a>
               </li>
+
               <li>
-                <a href="#ecosystem" class="hover:text-white transition-colors"
-                  >For Volunteers</a
-                >
+                <a href="#ecosystem" class="hover:text-white transition-colors">
+                  {{ _('For Volunteers') }}
+                </a>
               </li>
+
               <li>
                 <a
                   href="{{ url_for('auth.register') if 'auth.register' in url_map else '#' }}"
                   class="hover:text-white transition-colors"
-                  >Host an Event</a
                 >
+                  {{ _('Host an Event') }}
+                </a>
               </li>
             </ul>
           </div>
 
-          <!-- Resources Column -->
+          <!-- Resources -->
           <div>
             <h4
               class="text-xs font-bold uppercase tracking-wider text-white/90 mb-4"
             >
-              Resources
+              {{ _('Resources') }}
             </h4>
+
             <ul class="space-y-2 text-xs text-gray-300">
               <li>
-                <a href="#" class="hover:text-white transition-colors"
-                  >About Us</a
-                >
+                <a href="#" class="hover:text-white transition-colors">
+                  {{ _('About Us') }}
+                </a>
               </li>
+
               <li>
-                <a href="#" class="hover:text-white transition-colors">Blog</a>
+                <a href="#" class="hover:text-white transition-colors">
+                  {{ _('Blog') }}
+                </a>
               </li>
+
               <li>
-                <a href="#" class="hover:text-white transition-colors"
-                  >Help Center</a
-                >
+                <a href="#" class="hover:text-white transition-colors">
+                  {{ _('Help Center') }}
+                </a>
               </li>
+
               <li>
-                <a href="#" class="hover:text-white transition-colors"
-                  >Contact</a
-                >
+                <a href="#" class="hover:text-white transition-colors">
+                  {{ _('Contact') }}
+                </a>
               </li>
             </ul>
           </div>
 
-          <!-- Legal Column -->
+          <!-- Legal -->
           <div>
             <h4
               class="text-xs font-bold uppercase tracking-wider text-white/90 mb-4"
             >
-              Legal
+              {{ _('Legal') }}
             </h4>
+
             <ul class="space-y-2 text-xs text-gray-300">
               <li>
-                <a href="#" class="hover:text-white transition-colors"
-                  >Terms of Service</a
-                >
+                <a href="#" class="hover:text-white transition-colors">
+                  {{ _('Terms of Service') }}
+                </a>
               </li>
+
               <li>
-                <a href="#" class="hover:text-white transition-colors"
-                  >Privacy Policy</a
-                >
+                <a href="#" class="hover:text-white transition-colors">
+                  {{ _('Privacy Policy') }}
+                </a>
               </li>
+
               <li>
-                <a href="#" class="hover:text-white transition-colors"
-                  >SLA Agreement</a
-                >
+                <a href="#" class="hover:text-white transition-colors">
+                  {{ _('SLA Agreement') }}
+                </a>
               </li>
             </ul>
           </div>
@@ -630,30 +687,38 @@
           class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-300/80"
         >
           <p>
-            &copy; {{ current_year or '2026' }} BoothSpot Inc. All rights
-            reserved.
+            &copy; {{ current_year or '2026' }} {{ _('BoothSpot Inc. All rights
+            reserved.') }}
           </p>
+
           <div class="flex items-center gap-3">
             <a
               href="#"
+              aria-label="X"
               class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
             >
               <span class="text-xs font-bold">X</span>
             </a>
+
             <a
               href="#"
+              aria-label="Facebook"
               class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
             >
               <span class="text-xs font-bold">f</span>
             </a>
+
             <a
               href="#"
+              aria-label="LinkedIn"
               class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
             >
               <span class="text-xs font-bold">in</span>
             </a>
+
             <a
               href="#"
+              aria-label="Instagram"
               class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
             >
               <span class="text-xs font-bold">ig</span>

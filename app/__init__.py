@@ -1,20 +1,25 @@
-from flask import Flask
+from flask import Flask, session
 from extension import db, migrate, login_manager
 from config import Config
 import cloudinary
 
 login_manager.login_view = 'auth.login'
 
-
+from extension import db, migrate, login_manager, babel
 
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
+    def get_locale():
+        return session.get('lang', app.config['BABEL_DEFAULT_LOCALE'])
+
+
     # Initialize Flask extensions
     db.init_app(app)
     login_manager.init_app(app)
     migrate.init_app(app, db)
+    babel.init_app(app, locale_selector=get_locale)
 
 
     # Initialize Cloudinary using app config
@@ -25,6 +30,10 @@ def create_app(config_class=Config):
         secure=True
     )
     
+    
+
+
+        
     from app.models.event import Event, Zone, Book
     from app.models.user import User
     from app.models.rag_model import Conversation, Message, Document, DocumentChunk

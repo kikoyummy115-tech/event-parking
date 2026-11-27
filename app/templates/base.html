@@ -42,6 +42,38 @@
           <div class="flex-1 font-medium text-blue-600"></div>
 
           <div class="flex-none gap-2">
+            <a
+              class="btn btn-info btn-outline btn-xs"
+              href="{{ url_for('main.set_language', lang='fr') }}"
+            >
+              <img
+                src="{{ url_for('static', filename='image/fr.png')}}"
+                class="w-2 h-2"
+              />
+              francais</a
+            >
+
+            <a
+              class="btn btn-outline btn-xs"
+              href="{{ url_for('main.set_language', lang='en') }}"
+            >
+              <img
+                src="{{ url_for('static', filename='image/eng.png')}}"
+                class="w-2 h-2"
+              />
+              English</a
+            >
+            <a
+              class="btn btn-outline btn-xs"
+              href="{{ url_for('main.set_language', lang='km') }}"
+            >
+              <img
+                src="{{ url_for('static', filename='image/cam.png')}}"
+                class="w-2 h-2"
+              />
+              ភាសាខ្មែរ</a
+            >
+
             {% if current_user.role == "host" %} {% block action %}{% endblock
             %} {% endif %}
             <a

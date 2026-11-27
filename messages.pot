@@ -1,0 +1,310 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-27 13:16+0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: app/templates/page/explore.html:83 app/templates/page/explore.html:373
+msgid "Browse Events"
+msgstr ""
+
+#: app/templates/page/explore.html:87 app/templates/page/explore.html:302
+#: app/templates/page/explore.html:599
+msgid "For Vendors"
+msgstr ""
+
+#: app/templates/page/explore.html:91 app/templates/page/explore.html:269
+#: app/templates/page/explore.html:605
+msgid "For Volunteers"
+msgstr ""
+
+#: app/templates/page/explore.html:99
+msgid "Dashboard"
+msgstr ""
+
+#: app/templates/page/explore.html:108
+msgid "Profile picture"
+msgstr ""
+
+#: app/templates/page/explore.html:117
+msgid "Search"
+msgstr ""
+
+#: app/templates/page/explore.html:126
+msgid "Log In"
+msgstr ""
+
+#: app/templates/page/explore.html:133
+msgid "Sign Up"
+msgstr ""
+
+#: app/templates/page/explore.html:155
+msgid "Events Hosted"
+msgstr ""
+
+#: app/templates/page/explore.html:168
+msgid "Volunteers Active"
+msgstr ""
+
+#: app/templates/page/explore.html:181
+msgid "Vendors Registered"
+msgstr ""
+
+#: app/templates/page/explore.html:192
+msgid "Now Live: Version 2.0"
+msgstr ""
+
+#: app/templates/page/explore.html:198
+msgid "Connect. Volunteer."
+msgstr ""
+
+#: app/templates/page/explore.html:204
+msgid "Exhibit."
+msgstr ""
+
+#: app/templates/page/explore.html:210
+msgid ""
+"The all-in-one platform for event hosts, volunteers, and\n"
+"          vendors. Streamlining registration, management, and booking."
+msgstr ""
+
+#: app/templates/page/explore.html:219 app/templates/page/explore.html:593
+msgid "Find Events"
+msgstr ""
+
+#: app/templates/page/explore.html:226 app/templates/page/explore.html:614
+msgid "Host an Event"
+msgstr ""
+
+#: app/templates/page/explore.html:237
+msgid "Built for the entire ecosystem"
+msgstr ""
+
+#: app/templates/page/explore.html:241
+msgid ""
+"Whether you want to support a local cause, sell custom merch,\n"
+"            or coordinate thousands of attendees."
+msgstr ""
+
+#: app/templates/page/explore.html:263
+msgid "Join Events"
+msgstr ""
+
+#: app/templates/page/explore.html:273
+msgid ""
+"Browse and join top-tier community events. Easily track\n"
+"                your volunteer hours, coordinate roles, and earn unique "
+"digital\n"
+"                operational badges."
+msgstr ""
+
+#: app/templates/page/explore.html:296
+msgid "Exhibit & Sell"
+msgstr ""
+
+#: app/templates/page/explore.html:306
+msgid ""
+"Discover upcoming festivals, book highly visible booth\n"
+"                spots, process operations, and manage inventory within "
+"our\n"
+"                interactive floor plan mapper."
+msgstr ""
+
+#: app/templates/page/explore.html:329
+msgid "Organize"
+msgstr ""
+
+#: app/templates/page/explore.html:335
+msgid "For Event Hosts"
+msgstr ""
+
+#: app/templates/page/explore.html:339
+msgid ""
+"Build highly customizable landing pages, manage volunteer\n"
+"                scheduling, handle vendor slot layouts, and review direct"
+"\n"
+"                financial metrics and reports."
+msgstr ""
+
+#: app/templates/page/explore.html:355
+msgid "Simple as 1, 2, 3"
+msgstr ""
+
+#: app/templates/page/explore.html:359
+msgid ""
+"We take the administrative clutter out of your events\n"
+"              pipeline."
+msgstr ""
+
+#: app/templates/page/explore.html:377
+msgid ""
+"Filter through thousands of festivals, markets, and\n"
+"                conferences matching your exact location or category\n"
+"                specifications."
+msgstr ""
+
+#: app/templates/page/explore.html:391
+msgid "Sign Up or Book"
+msgstr ""
+
+#: app/templates/page/explore.html:395
+msgid ""
+"Instantly sign up for custom volunteer shifts or secure\n"
+"                premium vendor booth locations directly from our grid map."
+msgstr ""
+
+#: app/templates/page/explore.html:408
+msgid "Show Up and Shine"
+msgstr ""
+
+#: app/templates/page/explore.html:412
+msgid ""
+"Manage everything via our consolidated organizer portal.\n"
+"                Your dashboard updates statuses in real time."
+msgstr ""
+
+#: app/templates/page/explore.html:429
+msgid "Upcoming Events Near You"
+msgstr ""
+
+#: app/templates/page/explore.html:433
+msgid "Secure your opportunity before slots fill up."
+msgstr ""
+
+#: app/templates/page/explore.html:441
+msgid "View All Events"
+msgstr ""
+
+#: app/templates/page/explore.html:452
+msgid "No events found"
+msgstr ""
+
+#: app/templates/page/explore.html:452
+msgid "matching"
+msgstr ""
+
+#: app/templates/page/explore.html:467
+msgid "Loved by coordinators and partners"
+msgstr ""
+
+#: app/templates/page/explore.html:471
+msgid ""
+"Don't take our word for it. Here is what our active users\n"
+"              say."
+msgstr ""
+
+#: app/templates/page/explore.html:482
+msgid ""
+"Signing up for weekend shifts at Waterloo Park was\n"
+"                flawless. The hour tracking worked automatically and I "
+"earned my\n"
+"                community leader badge in 2 weeks!"
+msgstr ""
+
+#: app/templates/page/explore.html:490
+msgid "Active Volunteer"
+msgstr ""
+
+#: app/templates/page/explore.html:500
+msgid ""
+"Securing booth space used to require 30 emails and\n"
+"                snail-mail checks. With BoothSpot, I mapped out and paid "
+"for my\n"
+"                10x10 spot in under 3 minutes."
+msgstr ""
+
+#: app/templates/page/explore.html:508
+msgid "Merchandise Vendor"
+msgstr ""
+
+#: app/templates/page/explore.html:518
+msgid ""
+"Coordinating 400 volunteers and 90 food trucks across\n"
+"                Austin used to be my biggest operational headache. Now it"
+" is\n"
+"                easily managed in one simple window."
+msgstr ""
+
+#: app/templates/page/explore.html:526
+msgid "Director, Austin Events Co."
+msgstr ""
+
+#: app/templates/page/explore.html:540
+msgid "Ready to get started?"
+msgstr ""
+
+#: app/templates/page/explore.html:544
+msgid ""
+"Join thousands of hosts, volunteers, and vendors setting up\n"
+"            premium community experiences today."
+msgstr ""
+
+#: app/templates/page/explore.html:552
+msgid "Create Your Account"
+msgstr ""
+
+#: app/templates/page/explore.html:577
+msgid ""
+"Streamlining event operations for volunteers, vendors, and\n"
+"              organizers worldwide."
+msgstr ""
+
+#: app/templates/page/explore.html:587
+msgid "Platform"
+msgstr ""
+
+#: app/templates/page/explore.html:625
+msgid "Resources"
+msgstr ""
+
+#: app/templates/page/explore.html:631
+msgid "About Us"
+msgstr ""
+
+#: app/templates/page/explore.html:637
+msgid "Blog"
+msgstr ""
+
+#: app/templates/page/explore.html:643
+msgid "Help Center"
+msgstr ""
+
+#: app/templates/page/explore.html:649
+msgid "Contact"
+msgstr ""
+
+#: app/templates/page/explore.html:660
+msgid "Legal"
+msgstr ""
+
+#: app/templates/page/explore.html:666
+msgid "Terms of Service"
+msgstr ""
+
+#: app/templates/page/explore.html:672
+msgid "Privacy Policy"
+msgstr ""
+
+#: app/templates/page/explore.html:678
+msgid "SLA Agreement"
+msgstr ""
+
+#: app/templates/page/explore.html:690
+msgid ""
+"BoothSpot Inc. All rights\n"
+"            reserved."
+msgstr ""
+

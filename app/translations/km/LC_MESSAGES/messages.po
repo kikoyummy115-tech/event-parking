@@ -1,0 +1,201 @@
+
+# Khmer translations for SmakJit.
+# Language: Khmer (Cambodia)
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SmakJit 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 13:16+0700\n"
+"PO-Revision-Date: 2026-11-27 13:16+0700\n"
+"Language: km\n"
+"Language-Team: Khmer\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: app/templates/page/explore.html
+msgid "Browse Events"
+msgstr "ស្វែងរកកម្មវិធី"
+
+msgid "For Vendors"
+msgstr "សម្រាប់អ្នកលក់"
+
+msgid "For Volunteers"
+msgstr "សម្រាប់អ្នកស្ម័គ្រចិត្ត"
+
+msgid "Dashboard"
+msgstr "ផ្ទាំងគ្រប់គ្រង"
+
+msgid "Profile picture"
+msgstr "រូបភាពប្រូហ្វាល់"
+
+msgid "Search"
+msgstr "ស្វែងរក"
+
+msgid "Log In"
+msgstr "ចូលគណនី"
+
+msgid "Sign Up"
+msgstr "ចុះឈ្មោះ"
+
+msgid "Events Hosted"
+msgstr "កម្មវិធីដែលបានរៀបចំ"
+
+msgid "Volunteers Active"
+msgstr "អ្នកស្ម័គ្រចិត្តដែលកំពុងសកម្ម"
+
+msgid "Vendors Registered"
+msgstr "អ្នកលក់ដែលបានចុះឈ្មោះ"
+
+msgid "Now Live: Version 2.0"
+msgstr "កំពុងដំណើរការ៖ កំណែ 2.0"
+
+msgid "Connect. Volunteer."
+msgstr "ភ្ជាប់ទំនាក់ទំនង។ ចូលរួមស្ម័គ្រចិត្ត។"
+
+msgid "Exhibit."
+msgstr "ដាក់តាំងបង្ហាញ។"
+
+msgid "The all-in-one platform for event hosts, volunteers, and vendors. Streamlining registration, management, and booking."
+msgstr "វេទិកាតែមួយសម្រាប់អ្នករៀបចំកម្មវិធី អ្នកស្ម័គ្រចិត្ត និងអ្នកលក់។ ជួយសម្រួលដល់ការចុះឈ្មោះ ការគ្រប់គ្រង និងការកក់កន្លែង។"
+
+msgid "Find Events"
+msgstr "ស្វែងរកកម្មវិធី"
+
+msgid "Host an Event"
+msgstr "រៀបចំកម្មវិធី"
+
+msgid "Built for the entire ecosystem"
+msgstr "បង្កើតឡើងសម្រាប់គ្រប់ភាគីពាក់ព័ន្ធ"
+
+msgid "Whether you want to support a local cause, sell custom merch, or coordinate thousands of attendees."
+msgstr "មិនថាអ្នកចង់គាំទ្រសកម្មភាពសហគមន៍ លក់ផលិតផលផ្ទាល់ខ្លួន ឬសម្របសម្រួលអ្នកចូលរួមរាប់ពាន់នាក់នោះទេ។"
+
+msgid "Join Events"
+msgstr "ចូលរួមកម្មវិធី"
+
+msgid "Browse and join top-tier community events. Easily track your volunteer hours, coordinate roles, and earn unique digital operational badges."
+msgstr "ស្វែងរក និងចូលរួមកម្មវិធីសហគមន៍ល្បីៗ។ តាមដានម៉ោងការងារស្ម័គ្រចិត្ត សម្របសម្រួលតួនាទី និងទទួលបានផ្លាកសញ្ញាសមិទ្ធផលឌីជីថល។"
+
+msgid "Exhibit & Sell"
+msgstr "ដាក់តាំងបង្ហាញ និងលក់"
+
+msgid "Discover upcoming festivals, book highly visible booth spots, process operations, and manage inventory within our interactive floor plan mapper."
+msgstr "ស្វែងរកពិធីបុណ្យ និងកម្មវិធីនាពេលខាងមុខ កក់ទីតាំងស្តង់លក់ដែលមានទីតាំងល្អ គ្រប់គ្រងប្រតិបត្តិការ និងសារពើភណ្ឌតាមរយៈផែនទីប្លង់ទីតាំងអន្តរកម្មរបស់យើង។"
+
+msgid "Organize"
+msgstr "រៀបចំ"
+
+msgid "For Event Hosts"
+msgstr "សម្រាប់អ្នករៀបចំកម្មវិធី"
+
+msgid "Build highly customizable landing pages, manage volunteer scheduling, handle vendor slot layouts, and review direct financial metrics and reports."
+msgstr "បង្កើតទំព័រកម្មវិធីដែលអាចកែសម្រួលបានតាមតម្រូវការ គ្រប់គ្រងកាលវិភាគអ្នកស្ម័គ្រចិត្ត រៀបចំទីតាំងស្តង់អ្នកលក់ និងពិនិត្យមើលទិន្នន័យហិរញ្ញវត្ថុ ព្រមទាំងរបាយការណ៍។"
+
+msgid "Simple as 1, 2, 3"
+msgstr "ងាយស្រួលត្រឹម ១ ២ ៣"
+
+msgid "We take the administrative clutter out of your events pipeline."
+msgstr "យើងជួយកាត់បន្ថយភាពស្មុគស្មាញក្នុងការងាររដ្ឋបាល និងការគ្រប់គ្រងកម្មវិធីរបស់អ្នក។"
+
+msgid "Filter through thousands of festivals, markets, and conferences matching your exact location or category specifications."
+msgstr "ស្វែងរក និងត្រងពិធីបុណ្យ ផ្សារ និងសន្និសីទរាប់ពាន់ ដោយផ្អែកលើទីតាំង ឬប្រភេទដែលអ្នកចង់បាន។"
+
+msgid "Sign Up or Book"
+msgstr "ចុះឈ្មោះ ឬកក់កន្លែង"
+
+msgid "Instantly sign up for custom volunteer shifts or secure premium vendor booth locations directly from our grid map."
+msgstr "ចុះឈ្មោះចូលរួមវេនការងារស្ម័គ្រចិត្ត ឬកក់ទីតាំងស្តង់លក់ដែលមានគុណភាពខ្ពស់ដោយផ្ទាល់តាមរយៈផែនទីរបស់យើង។"
+
+msgid "Show Up and Shine"
+msgstr "ចូលរួម និងបង្ហាញសមត្ថភាពរបស់អ្នក"
+
+msgid "Manage everything via our consolidated organizer portal. Your dashboard updates statuses in real time."
+msgstr "គ្រប់គ្រងអ្វីៗទាំងអស់តាមរយៈប្រព័ន្ធគ្រប់គ្រងអ្នករៀបចំកម្មវិធីរបស់យើង។ ផ្ទាំងគ្រប់គ្រងរបស់អ្នកនឹងធ្វើបច្ចុប្បន្នភាពស្ថានភាពភ្លាមៗ។"
+
+msgid "Upcoming Events Near You"
+msgstr "កម្មវិធីនាពេលខាងមុខនៅជិតអ្នក"
+
+msgid "Secure your opportunity before slots fill up."
+msgstr "កក់ឱកាសរបស់អ្នកមុនពេលកន្លែងទំនេរត្រូវបានកក់អស់។"
+
+msgid "View All Events"
+msgstr "មើលកម្មវិធីទាំងអស់"
+
+msgid "No events found"
+msgstr "រកមិនឃើញកម្មវិធីទេ"
+
+msgid "matching"
+msgstr "ដែលត្រូវនឹង"
+
+msgid "Loved by coordinators and partners"
+msgstr "ទទួលបានការគាំទ្រពីអ្នកសម្របសម្រួល និងដៃគូ"
+
+msgid "Don't take our word for it. Here is what our active users say."
+msgstr "កុំគ្រាន់តែជឿលើយើង។ សូមមើលមតិយោបល់ពីអ្នកប្រើប្រាស់សកម្មរបស់យើង។"
+
+msgid "Signing up for weekend shifts at Waterloo Park was flawless. The hour tracking worked automatically and I earned my community leader badge in 2 weeks!"
+msgstr "ការចុះឈ្មោះចូលរួមការងារស្ម័គ្រចិត្តនៅចុងសប្តាហ៍ក្នុងសួន Waterloo Park មានភាពងាយស្រួលណាស់។ ប្រព័ន្ធតាមដានម៉ោងដំណើរការដោយស្វ័យប្រវត្តិ ហើយខ្ញុំទទួលបានផ្លាកសញ្ញាអ្នកដឹកនាំសហគមន៍ក្នុងរយៈពេលត្រឹមតែពីរសប្តាហ៍!"
+
+msgid "Active Volunteer"
+msgstr "អ្នកស្ម័គ្រចិត្តសកម្ម"
+
+msgid "Securing booth space used to require 30 emails and snail-mail checks. With BoothSpot, I mapped out and paid for my 10x10 spot in under 3 minutes."
+msgstr "កាលពីមុន ការកក់ទីតាំងស្តង់តម្រូវឱ្យផ្ញើអ៊ីមែលរហូតដល់ ៣០ ដង និងការទូទាត់តាមសំបុត្រ។ ជាមួយ BoothSpot ខ្ញុំអាចជ្រើសរើសទីតាំង និងបង់ប្រាក់សម្រាប់ស្តង់ទំហំ 10x10 បានក្នុងរយៈពេលតិចជាង ៣ នាទី។"
+
+msgid "Merchandise Vendor"
+msgstr "អ្នកលក់ផលិតផល"
+
+msgid "Coordinating 400 volunteers and 90 food trucks across Austin used to be my biggest operational headache. Now it is easily managed in one simple window."
+msgstr "កាលពីមុន ការសម្របសម្រួលអ្នកស្ម័គ្រចិត្ត ៤០០ នាក់ និងរថយន្តលក់អាហារ ៩០ គ្រឿងនៅទូទាំងទីក្រុង Austin គឺជាការងារដ៏ស្មុគស្មាញបំផុតរបស់ខ្ញុំ។ ឥឡូវនេះ ខ្ញុំអាចគ្រប់គ្រងអ្វីៗទាំងអស់បានយ៉ាងងាយស្រួលនៅក្នុងប្រព័ន្ធតែមួយ។"
+
+msgid "Director, Austin Events Co."
+msgstr "នាយកក្រុមហ៊ុន Austin Events Co."
+
+msgid "Ready to get started?"
+msgstr "ត្រៀមខ្លួនចាប់ផ្តើមហើយឬនៅ?"
+
+msgid "Join thousands of hosts, volunteers, and vendors setting up premium community experiences today."
+msgstr "ចូលរួមជាមួយអ្នករៀបចំកម្មវិធី អ្នកស្ម័គ្រចិត្ត និងអ្នកលក់រាប់ពាន់នាក់ ដើម្បីបង្កើតបទពិសោធន៍កម្មវិធីសហគមន៍ដ៏អស្ចារ្យនៅថ្ងៃនេះ។"
+
+msgid "Create Your Account"
+msgstr "បង្កើតគណនីរបស់អ្នក"
+
+msgid "Streamlining event operations for volunteers, vendors, and organizers worldwide."
+msgstr "ជួយសម្រួលដល់ការគ្រប់គ្រងកម្មវិធីសម្រាប់អ្នកស្ម័គ្រចិត្ត អ្នកលក់ និងអ្នករៀបចំកម្មវិធីនៅទូទាំងពិភពលោក។"
+
+msgid "Platform"
+msgstr "វេទិកា"
+
+msgid "Resources"
+msgstr "ធនធាន"
+
+msgid "About Us"
+msgstr "អំពីយើង"
+
+msgid "Blog"
+msgstr "ប្លុក"
+
+msgid "Help Center"
+msgstr "មជ្ឈមណ្ឌលជំនួយ"
+
+msgid "Contact"
+msgstr "ទំនាក់ទំនង"
+
+msgid "Legal"
+msgstr "ព័ត៌មានផ្លូវច្បាប់"
+
+msgid "Terms of Service"
+msgstr "លក្ខខណ្ឌនៃការប្រើប្រាស់សេវាកម្ម"
+
+msgid "Privacy Policy"
+msgstr "គោលការណ៍ឯកជនភាព"
+
+msgid "SLA Agreement"
+msgstr "កិច្ចព្រមព្រៀងកម្រិតសេវាកម្ម (SLA)"
+
+msgid "BoothSpot Inc. All rights reserved."
+msgstr "BoothSpot Inc. រក្សាសិទ្ធិគ្រប់យ៉ាង។"

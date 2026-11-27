@@ -1,12 +1,15 @@
-from flask import Blueprint, render_template, redirect, url_for, request
+from flask import Blueprint, render_template, redirect, url_for, request, session, current_app
 from datetime import datetime
 from extension import db
 from app.models.event import Event, Zone, Book
 from sqlalchemy import or_
 from flask_login import login_required, current_user
 
+from flask_babel import Babel
 import cloudinary
 import cloudinary.uploader
+
+
 
 main = Blueprint("main", __name__)
 
@@ -208,3 +211,11 @@ def click_capture():
 @login_required
 def ai_chat():
     return render_template("tools/ai_chat.html")
+
+
+
+@main.route('/set-language/<lang>')
+def set_language(lang):
+    if lang in current_app.config['LANGUAGES']:
+        session['lang'] = lang
+    return redirect(request.referrer or url_for('main.index'))

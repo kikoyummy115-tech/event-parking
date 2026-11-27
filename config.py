@@ -13,6 +13,10 @@ class Config:
     CLOUDINARY_API_KEY = os.environ.get("CLOUDINARY_API_KEY")
     CLOUDINARY_API_SECRET = os.environ.get("CLOUDINARY_API_SECRET")
     
+    LANGUAGES = {'en': 'English', 'km': 'ភាសាខ្មែរ', 'fr': 'francais'}
+    BABEL_DEFAULT_LOCALE = 'en'
+    BABEL_TRANSLATION_DIRECTORIES = 'translations'
+    
     
     SQLALCHEMY_ENGINE_OPTIONS = {
         "pool_pre_ping": True,  # Tests the connection with a quick 'SELECT 1' before using it
