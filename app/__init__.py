@@ -31,11 +31,10 @@ def create_app(config_class=Config):
     )
     
     
-
-
         
     from app.models.event import Event, Zone, Book
     from app.models.user import User
+    from app.models.expert_model import Knowledge, Category, Question
     from app.models.rag_model import Conversation, Message, Document, DocumentChunk
 
     with app.app_context():
