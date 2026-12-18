@@ -13,7 +13,12 @@ class User(UserMixin ,db.Model):
     email = db.Column(db.String(120), unique=True, index=True)
     password_hash = db.Column(db.String(256), nullable=False)
     
+    image_url = db.Column(db.Text, nullable=True)
+    public_id = db.Column(db.Text, nullable=True)
+
+    events = db.relationship("Event", back_populates="user", cascade="all, delete-orphan")
     role = db.Column(db.String(100), nullable=False)
+    
     
     @property
     def password(self):
@@ -25,7 +30,7 @@ class User(UserMixin ,db.Model):
         
     def verify_password(self, password):
         return check_password_hash(self.password_hash, password)
-     
+    
     
     
     created_at = db.Column(

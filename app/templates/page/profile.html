@@ -1,0 +1,34 @@
+{% extends "base.html" %} {% block content %}
+<div class="hidden sm:flex items-center gap-1">
+  <a
+    class="btn btn-info btn-outline btn-xs text-white"
+    href="{{ url_for('main.set_language', lang='fr') }}"
+  >
+    <img
+      src="{{ url_for('static', filename='image/fr.png')}}"
+      class="w-2.5 h-2.5"
+    />
+    Français
+  </a>
+  <a
+    class="btn btn-outline btn-xs text-white hover:bg-white hover:text-[#4A615E]"
+    href="{{ url_for('main.set_language', lang='en') }}"
+  >
+    <img
+      src="{{ url_for('static', filename='image/eng.png')}}"
+      class="w-2.5 h-2.5"
+    />
+    English
+  </a>
+  <a
+    class="btn btn-outline btn-xs text-white hover:bg-white hover:text-[#4A615E]"
+    href="{{ url_for('main.set_language', lang='km') }}"
+  >
+    <img
+      src="{{ url_for('static', filename='image/cam.png')}}"
+      class="w-2.5 h-2.5"
+    />
+    ភាសាខ្មែរ
+  </a>
+</div>
+{% endblock %}

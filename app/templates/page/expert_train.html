@@ -1,0 +1,138 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="px-4 mx-4">
+  <div class="grid grid-cols-3 gap-2">
+    {% for knowledge in knowledges %}
+    <div class="card border w-90">
+      <div class="card-body">
+        <h2 class="card-title">{{ knowledge.title }}</h2>
+        <p>{{ knowledge.content}}</p>
+        <p class="font-bold">{{ knowledge.keywords }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %} {% block action %}
+<label for="my_modal_6" class="btn btn-xs sm:btn-sm">
+  <span class="material-symbols-outlined text-base">add_box</span> Knowledge
+</label>
+
+{% if current_user.role == "host" %}
+
+<label for="my_modal_5" class="btn btn-xs sm:btn-sm">
+  <span class="material-symbols-outlined text-base">add_box</span> Category
+</label>
+
+{% endif %} {% endblock %} {% block modals %}
+<input type="checkbox" id="my_modal_6" class="modal-toggle" />
+<div class="modal" role="dialog">
+  <div class="modal-box w-11/12 max-w-4xl text-base-content">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-bold">Create Knowledge</h3>
+      <label for="my_modal_6" class="btn btn-sm btn-circle btn-ghost">✕</label>
+    </div>
+
+    <form
+      action="{{ url_for('main.create_knowledge') }}"
+      method="POST"
+      class="space-y-4"
+    >
+      <div class="form-control w-full">
+        <label class="label"><span class="label-text">Title</span></label>
+        <input
+          type="text"
+          id="input-title"
+          placeholder="How to register volunteer for Event..."
+          class="input input-bordered w-full"
+          name="title"
+          required
+        />
+      </div>
+
+      <div class="form-control w-full">
+        <label class="label">
+          <span class="label-text">Category</span>
+        </label>
+        <select
+          id="input-category"
+          name="category_id"
+          class="select select-bordered w-full"
+          required
+        >
+          {% for category in categories %}
+
+          <option value="{{ category.id }}">{{ category.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-control w-full">
+        <label class="label"><span class="label-text">Content</span></label>
+        <textarea
+          id="input-content"
+          placeholder="First go to the home page then click the next button"
+          class="textarea textarea-bordered w-full h-32"
+          name="content"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-control w-full">
+        <label class="label"><span class="label-text">keywords</span></label>
+        <textarea
+          id="input-content"
+          placeholder="friend, connect, hangout, recieved"
+          class="textarea textarea-bordered w-full h-32"
+          name="keywords"
+          required
+        ></textarea>
+      </div>
+
+      <div class="modal-action">
+        <label for="my_modal_6" class="btn btn-ghost">Cancel</label>
+        <button type="submit" class="btn btn-outline btn-success">
+          Submit
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Backdrop must be outside .modal-box -->
+  <label class="modal-backdrop" for="my_modal_6">Close</label>
+</div>
+
+<input type="checkbox" id="my_modal_5" class="modal-toggle" />
+<div class="modal" role="dialog">
+  <div class="modal-box w-11/12 max-w-4xl text-base-content">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-bold">Create Category</h3>
+      <label for="my_modal_5" class="btn btn-sm btn-circle btn-ghost">✕</label>
+    </div>
+
+    <form method="POST" class="space-y-4">
+      <div class="form-control w-full">
+        <label class="label"><span class="label-text">Title</span></label>
+        <input
+          type="text"
+          id="input-title"
+          placeholder="Environment"
+          class="input input-bordered w-full"
+          name="name"
+          required
+        />
+      </div>
+      <div class="modal-action">
+        <label for="my_modal_5" class="btn btn-ghost">Cancel</label>
+        <button type="submit" class="btn btn-outline btn-success">
+          Submit
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Backdrop must be outside .modal-box -->
+  <label class="modal-backdrop" for="my_modal_5">Close</label>
+</div>
+{% endblock %}

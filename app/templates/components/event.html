@@ -1,7 +1,6 @@
-{% macro event_card(id, title, image_url, location, start_date, end_date, time)
-%}
+{% macro event_card(id, title, image_url) %}
 
-<div class="card bg-base-100 w-100 shadow-sm group relative hover:opacity-80">
+<div class="card bg-base-100 w-90 shadow-sm group relative hover:opacity-80">
   {% if current_user.is_authenticated and current_user.role == 'host' %}
 
   <div
@@ -30,37 +29,44 @@
 
   <div class="card-body">
     <h2 class="card-title">{{ title }}</h2>
-    <p class="flex items-center gap-2">
-      <span class="material-symbols-outlined"> location_on </span>{{ location }}
-    </p>
-    <p class="flex items-center gap-2">
-      <span class="material-symbols-outlined"> event </span> {{
-      start_date.strftime('%d') }} {{ end_date.strftime('%d') }} {{
-      start_date.strftime('%b') }} {{ start_date.strftime('%Y')}}, Time {{
-      time.strftime('%I:%M %p') }}
-    </p>
 
-    <div class="card-actions grid grid-cols-4">
-      <a
-        href="{{ url_for('main.event', event_id=id)}}"
-        class="btn btn-sm btn-warning btn-outline group-hover:outline-none hover:text-white"
-      >
-        Participates
-      </a>
-
-      <a
-        href="{{ url_for('main.event', event_id=id)}}"
-        class="btn btn-sm btn-primary btn-outline group-hover:outline-none hover:text-white"
-      >
-        Vendor
-      </a>
-
-      <a
-        href="{{ url_for('main.event', event_id=id)}}"
-        class="btn btn-sm btn-success btn-outline group-hover:outline-none hover:text-white"
-      >
-        Volunteer
-      </a>
+    <div class="card-actions grid grid-cols-2">
+      <div class="flex items-center">
+        <div class="rating rating-xs">
+          <input
+            type="radio"
+            name="rating-5"
+            class="mask mask-star-2 bg-orange-400"
+            aria-label="1 star"
+          />
+          <input
+            type="radio"
+            name="rating-5"
+            class="mask mask-star-2 bg-orange-400"
+            aria-label="2 star"
+            checked="checked"
+          />
+          <input
+            type="radio"
+            name="rating-5"
+            class="mask mask-star-2 bg-orange-400"
+            aria-label="3 star"
+          />
+          <input
+            type="radio"
+            name="rating-5"
+            class="mask mask-star-2 bg-orange-400"
+            aria-label="4 star"
+          />
+          <input
+            type="radio"
+            name="rating-5"
+            class="mask mask-star-2 bg-orange-400"
+            aria-label="5 star"
+          />
+        </div>
+        <h1 class="px-2">20</h1>
+      </div>
 
       <a
         href="{{ url_for('main.event', event_id=id)}}"
