@@ -205,9 +205,7 @@ def delete_event(event_id):
 @login_required
 def event(event_id):
     event = Event.query.get_or_404(event_id)
-    
     schedules = event.schedules
-    print(event_id)
     return render_template('page/event_detail.html', event=event, schedules=schedules)
 
 
