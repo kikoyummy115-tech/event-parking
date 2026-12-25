@@ -23,7 +23,10 @@
       </figure>
 
       <div class="card-body p-4">
-        <h2 class="card-title text-lg">{{ event.title }}</h2>
+        <h2 class="card-title text-lg">
+          {% if event.title | length > 30 %} {{ event.title[0:30]}}... {% else
+          %} {{ event.title }}{% endif %}
+        </h2>
 
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -199,7 +202,7 @@
             Cancel
           </label>
 
-          <button type="submit" class="btn btn-warning">Save Changes</button>
+          <button type="submit" class="btn btn-success">Save Changes</button>
         </div>
       </form>
     </div>

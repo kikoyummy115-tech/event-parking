@@ -25,3 +25,26 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const carousel = document.getElementById("auto-carousel");
+  const slides = carousel.querySelectorAll(".carousel-item");
+  let currentIndex = 0;
+  const intervalTime = 3000; // 3 seconds
+
+  const nextSlide = () => {
+    currentIndex = (currentIndex + 1) % slides.length;
+    carousel.scrollTo({
+      left: slides[currentIndex].offsetLeft,
+      behavior: "smooth",
+    });
+  };
+
+  let slideInterval = setInterval(nextSlide, intervalTime);
+
+  // Pause auto-slide when hovering over the carousel
+  carousel.addEventListener("mouseenter", () => clearInterval(slideInterval));
+  carousel.addEventListener("mouseleave", () => {
+    slideInterval = setInterval(nextSlide, intervalTime);
+  });
+});

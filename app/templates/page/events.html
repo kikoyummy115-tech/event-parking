@@ -4,7 +4,7 @@ context %} {% block content %}
   <form
     action="{{ url_for('main.get_events') }}"
     method="GET"
-    class="filter flex gap-2 max-w-md"
+    class="filter flex gap-2 max-w-full"
   >
     <input
       type="text"
@@ -30,10 +30,11 @@ context %} {% block content %}
           onchange="this.form.submit()"
           {% if event_category.id|string in selected_categories %} checked {% endif %}
         />
-    {% endfor %} {% if search_query %}
+    {% endfor %}
 
-    <a href="{{ url_for('main.get_events') }}" class="btn btn-square">X</a>
-    {% endif %}
+    <a href="{{ url_for('main.get_events') }}" class="btn btn-square btn-xs"
+      >X</a
+    >
   </form>
 </div>
 
@@ -208,4 +209,75 @@ context %} {% block content %}
   <!-- Backdrop must be outside .modal-box -->
   <label class="modal-backdrop" for="my_modal_5">Close</label>
 </div>
+{% endblock %} {% block ai_chat %}
+<!-- 1. AI Chat Popup Window (Hidden by default) -->
+<div
+  id="ai-chat-box"
+  class="hidden fixed bottom-24 left-6 w-200 bg-base-100 shadow-2xl rounded-2xl border border-base-300 z-50 flex flex-col overflow-hidden"
+>
+  <!-- Chat Header -->
+  <div class="bg-success p-3 text-white flex justify-between items-center">
+    <span class="font-semibold text-sm">AI Assistant</span>
+    <button
+      onclick="toggleChat()"
+      class="btn btn-sm btn-circle btn-ghost text-white"
+    >
+      ✕
+    </button>
+  </div>
+
+  <!-- Chat Messages Area -->
+  <div
+    id="chat-messages"
+    data-ai-avatar="{{ url_for('static', filename='image/volun.png') }}"
+    class="p-2 h-100 w-full overflow-y-auto flex flex-col gap-2 bg-base-200"
+  >
+    <!-- AI Greeting -->
+    <div class="chat chat-start">
+      <div class="chat-image avatar">
+        <div class="w-8 rounded-full">
+          <img
+            src="{{ url_for('static', filename='image/volun.png') }}"
+            alt="AI Avatar"
+          />
+        </div>
+      </div>
+      <div class="chat-bubble chat-bubble-success text-white text-sm">
+        Hi! Ask me anything.
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Input Form -->
+  <form
+    onsubmit="sendMessage(event)"
+    class="p-2 bg-base-100 border-t border-base-300 flex gap-2"
+  >
+    <input
+      type="text"
+      id="chat-input"
+      placeholder="Type your question..."
+      class="input input-bordered input-sm flex-1 focus:outline-none"
+      required
+    />
+    <button type="submit" class="btn btn-success btn-outline btn-sm">
+      Send
+    </button>
+  </form>
+</div>
+
+<!-- 2. Single Floating AI Chat Button -->
+<button
+  onclick="toggleChat()"
+  class="btn fixed bottom-10 left-6 shadow-lg z-50 p-0 overflow-hidden"
+  aria-label="Open AI Chat"
+>
+  <img
+    src="{{ url_for('static', filename='image/volun.png') }}"
+    alt="AI Chat"
+    class="w-full h-full object-cover"
+  />
+</button>
+
+<script src="{{ url_for('static', filename='js/expert.js') }}"></script>
 {% endblock %}

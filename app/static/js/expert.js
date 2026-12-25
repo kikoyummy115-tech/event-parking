@@ -104,7 +104,7 @@ function appendMessage(text, sender) {
   bubble.className =
     sender === "user"
       ? "chat-bubble text-sm whitespace-pre-wrap"
-      : "chat-bubble chat-bubble-primary text-sm whitespace-pre-wrap";
+      : "text-white chat-bubble chat-bubble-success text-sm whitespace-pre-wrap";
 
   // Prevent HTML injection
   bubble.textContent = text;
