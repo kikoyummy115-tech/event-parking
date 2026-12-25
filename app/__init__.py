@@ -61,6 +61,7 @@ def create_app(config_class=Config):
     
     from app.models.event import Event, Schedule, Book
     from app.models.user import User
+    from app.models.auth_token import AuthToken
     from app.models.expert_model import Knowledge, Category, Question
 
     with app.app_context():

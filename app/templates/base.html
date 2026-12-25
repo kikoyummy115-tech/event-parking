@@ -22,6 +22,80 @@
   <body>
     <div class="flex flex-col min-h-screen">
       <!-- Top Navbar -->
+
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div
+        class="toast toast-top toast-end top-20 z-50 gap-2.5 max-w-sm w-full px-4 sm:px-0"
+      >
+        {% for category, message in messages %} {% set style = { 'success': {
+        'border': 'border-success/60 text-success', 'bg': 'bg-base-100/95
+        supports-[backdrop-filter]:bg-base-100/80 backdrop-blur-md', 'icon': 'M9
+        12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z' }, 'danger': {
+        'border': 'border-error/60 text-error', 'bg': 'bg-base-100/95
+        supports-[backdrop-filter]:bg-base-100/80 backdrop-blur-md', 'icon':
+        'M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9
+        3.75h.008v.008H12v-.008z' }, 'error': { 'border': 'border-error/60
+        text-error', 'bg': 'bg-base-100/95
+        supports-[backdrop-filter]:bg-base-100/80 backdrop-blur-md', 'icon':
+        'M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9
+        3.75h.008v.008H12v-.008z' }, 'warning': { 'border': 'border-warning/60
+        text-warning', 'bg': 'bg-base-100/95
+        supports-[backdrop-filter]:bg-base-100/80 backdrop-blur-md', 'icon':
+        'M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0
+        2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697
+        16.126zM12 15.75h.007v.008H12v-.008z' }, 'info': { 'border':
+        'border-info/60 text-info', 'bg': 'bg-base-100/95
+        supports-[backdrop-filter]:bg-base-100/80 backdrop-blur-md', 'icon':
+        'M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0
+        001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118
+        0zm-9-3.75h.008v.008H12V8.25z' } }.get(category, { 'border':
+        'border-info/60 text-info', 'bg': 'bg-base-100/95
+        supports-[backdrop-filter]:bg-base-100/80 backdrop-blur-md', 'icon':
+        'M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0
+        001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118
+        0zm-9-3.75h.008v.008H12V8.25z' }) %}
+
+        <div
+          role="alert"
+          aria-live="polite"
+          class="flash-toast flex items-start gap-3 rounded-xl border {{ style.border }} {{ style.bg }} px-4 py-3 shadow-lg ring-1 ring-black/5 transition-all duration-300"
+        >
+          <svg
+            xmlns="http://w3.org"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.8"
+            stroke="currentColor"
+            class="mt-0.5 h-5 w-5 shrink-0"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="{{ style.icon }}"
+            />
+          </svg>
+
+          <span
+            class="flex-1 text-sm font-medium leading-snug text-base-content"
+          >
+            {{ message }}
+          </span>
+
+          <button
+            type="button"
+            aria-label="Dismiss notification"
+            onclick="this.closest('.flash-toast').remove()"
+            class="btn btn-ghost btn-xs -mr-1 -mt-0.5 text-base-content/60 hover:text-base-content"
+          >
+            ✕
+          </button>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %}
+
       <div
         class="navbar sticky top-0 z-30 bg-[#4A615E] text-white shadow-sm px-4"
       >
@@ -102,6 +176,16 @@
                 Events
               </a>
             </li>
+
+            <li>
+              <a href="{{ url_for('main.profile') }}" class="hover:bg-white/10">
+                <span class="material-symbols-outlined text-lg">person</span>
+                Profile
+              </a>
+            </li>
+
+            <!-- Host-Only Links -->
+            {% if current_user.role == "host" %}
             <li>
               <a
                 href="{{ url_for('main.knowledge') }}"
@@ -111,21 +195,13 @@
                 Train
               </a>
             </li>
-
-            <li>
-              <a href="{{ url_for('main.profile') }}" class="hover:bg-white/10">
-                <span class="material-symbols-outlined text-lg">person</span>
-                Profile
-              </a>
-            </li>
             <li>
               <a href="#" class="hover:bg-white/10">
                 <span class="material-symbols-outlined text-lg">people</span>
                 Role
               </a>
             </li>
-            <!-- Host-Only Links -->
-            {% if current_user.role == "host" %} {% endif %}
+            {% endif %}
           </ul>
         </div>
 
@@ -148,5 +224,7 @@
       </main>
     </div>
     {% block modals %}{% endblock %}
+
+    <script src="{{ url_for('static', filename='js/toast.js')}}}"></script>
   </body>
 </html>

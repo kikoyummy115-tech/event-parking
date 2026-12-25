@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, redirect, url_for, request, session, current_app
+from flask import Blueprint, render_template, redirect, url_for, request, session, current_app, flash, abort
 from datetime import datetime
 from extension import db
 from app.models.event import Event, Schedule, Book, EventCategory
@@ -100,12 +100,78 @@ def create_event():
             )
             db.session.add(event)
             db.session.commit()
-            print("Successfully added event")
+            flash("Successfully Added New Event", 'success')
         except Exception as e:
             db.session.rollback()
             print("Error Uploading", e)
 
     return redirect(url_for('main.get_events'))
+
+
+@main.route("/event/<event_id>/update", methods=["POST"])
+@login_required
+def update_event(event_id):
+
+    # 1. Find the event and verify ownership
+    event = Event.query.filter_by(
+        id=event_id,
+        user_id=current_user.id
+    ).first_or_404()
+
+    if current_user.role != "host":
+        abort(403)
+
+    try:
+        # 2. Get updated form data
+        event.title = request.form.get("title", "").strip()
+        event.description = request.form.get("description", "").strip()
+
+        if not event.title or not event.description:
+            flash("Title and description are required.", "error")
+            return redirect(url_for("main.get_events"))
+
+        # 3. Update categories
+        category_ids = request.form.getlist("categories")
+
+        selected_categories = EventCategory.query.filter(
+            EventCategory.id.in_(category_ids)
+        ).all()
+
+        event.event_categories = selected_categories
+
+        # 4. Update image only if a new image was uploaded
+        image = request.files.get("image")
+
+        if image and image.filename:
+            old_public_id = event.public_id
+
+            upload_result = cloudinary.uploader.upload(
+                image,
+                resource_type="auto"
+            )
+
+            event.image_url = upload_result["secure_url"]
+            event.public_id = upload_result["public_id"]
+
+        # 5. Save changes
+        db.session.commit()
+
+        # 6. Delete old Cloudinary image after successful database commit
+        if image and image.filename and old_public_id:
+            try:
+                cloudinary.uploader.destroy(old_public_id)
+            except Exception as image_error:
+                print("Old image deletion failed:", image_error)
+
+        flash("Event successfully updated!", "success")
+
+    except Exception as e:
+        db.session.rollback()
+        print("Error updating event:", e)
+        flash("Failed to update event.", "error")
+    return redirect(url_for("main.get_events"))
+
+
 
 
 # update , delete
@@ -158,11 +224,14 @@ def create_schedule(event_id):
         start_date_str = request.form.get("start_date") # Expected: YYYY-MM-DD
         end_date_str = request.form.get("end_date")     # Expected: YYYY-MM-DD
         time_str = request.form.get("time")             # Expected: HH:MM
-
+        end_time_str = request.form.get("end_time")
+        
         start_date = datetime.strptime(start_date_str, "%Y-%m-%d").date()
         end_date = datetime.strptime(end_date_str, "%Y-%m-%d").date()
         event_time = datetime.strptime(time_str, "%H:%M").time()
-
+        end_time = datetime.strptime(end_time_str, "%H:%M").time()
+        
+        
         
         try:
             schedule = Schedule(
@@ -171,6 +240,7 @@ def create_schedule(event_id):
                 start_date=start_date,
                 end_date=end_date,
                 time=event_time,
+                end_time=end_time,
                 event_id=event_id
             )
             
@@ -193,7 +263,8 @@ def delete_schedule(schedule_id):
     try:
         db.session.delete(schedule)
         db.session.commit()
-        print("Successfully delete schedule")
+        
+        flash("Successfully delete schedule")
     except Exception as e:
         db.session.rollback()
         print("Error could not delete schedule")

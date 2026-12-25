@@ -29,44 +29,6 @@ def create_category():
         "name": category.name
     }), 201
 
-# CREATE KNOWLEDGE
-# @main.route("/api/knowledge", methods=["POST"])
-# def create_knowledge():
-
-#     data = request.get_json(silent=True) or {}
-
-#     title = data.get("title", "").strip()
-#     content = data.get("content", "").strip()
-#     keywords = data.get("keywords", "")
-#     category_id = data.get("category_id")
-
-#     if not title or not content or not category_id:
-#         return jsonify({
-#             "error": "Title, content and category_id are required"
-#         }), 400
-
-#     category = db.session.get(Category, category_id)
-
-#     if category is None:
-#         return jsonify({"error": "Category not found"}), 404
-
-#     knowledge = Knowledge(
-#         title=title,
-#         content=content,
-#         keywords=keywords,
-#         category_id=category.id
-#     )
-
-#     db.session.add(knowledge)
-#     db.session.commit()
-
-#     return jsonify({
-#         "message": "Knowledge created",
-#         "id": knowledge.id,
-#         "title": knowledge.title
-#     }), 201
-
-
 
 # READ ALL KNOWLEDGE
 @main.route("/api/knowledge", methods=["GET"])

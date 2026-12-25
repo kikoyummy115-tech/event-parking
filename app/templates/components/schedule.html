@@ -1,0 +1,196 @@
+{% macro schedule_card(id, event_id, index, is_first, location_name,
+location_link, start_date, end_date, start_time, end_time) %}
+<input
+  type="radio"
+  name="schedule_tabs_{{ event_id }}"
+  class="tab font-semibold checked:text-primary"
+  aria-label="{{ index }}. {{ location_name }}"
+  {%
+  if
+  is_first
+  %}checked{%
+  endif
+  %}
+/>
+<div
+  class="tab-content bg-base-100 border-base-300 rounded-xl p-5 md:p-6 shadow-sm mt-2"
+>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <!-- Left Side: Date, Time & Location Details (6 cols) -->
+    <div class="lg:col-span-6 space-y-4">
+      <div
+        class="flex flex-wrap items-center justify-between gap-2 border-b border-base-200 pb-3"
+      >
+        <div>
+          <h3 class="text-xl font-bold text-base-content">
+            {{ location_name }}
+          </h3>
+        </div>
+
+        <!-- Smart Duration Badge -->
+        {% if start_date == end_date %}
+        <span class="badge badge-outline badge-sm">Single-Day Event</span>
+        {% else %}
+        <span class="badge badge-secondary badge-soft badge-sm">Multi-Day</span>
+        {% endif %}
+      </div>
+
+      <!-- Date & Time Info Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Date Box -->
+        <div
+          class="col-span-2 flex items-start gap-3 p-3.5 rounded-xl bg-base-200/50 border border-base-200"
+        >
+          <div class="p-2 rounded-lg bg-primary/10 text-primary">
+            <svg
+              xmlns="http://w3.org"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+              />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-base-content/60 uppercase">
+              Date
+            </p>
+            <p class="font-semibold text-sm text-base-content mt-0.5">
+              {% if start_date == end_date %} {{ start_date.strftime('%d %b %Y')
+              }} {% elif start_date.month == end_date.month and start_date.year
+              == end_date.year %} {{ start_date.strftime('%d') }} – {{
+              end_date.strftime('%d %b %Y') }} {% else %} {{
+              start_date.strftime('%d %b') }} – {{ end_date.strftime('%d %b %Y')
+              }} {% endif %}
+            </p>
+          </div>
+        </div>
+
+        <!-- Start Time Box -->
+        <div
+          class="flex items-start gap-3 p-3.5 rounded-xl bg-base-200/50 border border-base-200"
+        >
+          <div class="p-2 rounded-lg bg-secondary/10 text-secondary">
+            <svg
+              xmlns="http://w3.org"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-base-content/60 uppercase">
+              Start Time
+            </p>
+            <p class="font-semibold text-sm text-base-content mt-0.5">
+              {{ start_time.strftime('%I:%M %p') }}
+            </p>
+          </div>
+        </div>
+
+        <!-- End Time Box -->
+        <div
+          class="flex items-start gap-3 p-3.5 rounded-xl bg-base-200/50 border border-base-200"
+        >
+          <div class="p-2 rounded-lg bg-blue-100 text-blue-400">
+            <svg
+              xmlns="http://w3.org"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-medium text-base-content/60 uppercase">
+              End Time
+            </p>
+            <p class="font-semibold text-sm text-base-content mt-0.5">
+              {{ end_time.strftime('%I:%M %p') }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Action Links -->
+      {% if location_link %}
+      <div class="pt-1 flex flex-wrap gap-2">
+        <a
+          href="{{ location_link }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sm btn-outline btn-success gap-2"
+        >
+          <svg
+            xmlns="http://w3.org"
+            class="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+            />
+          </svg>
+          Open in Google Maps
+        </a>
+        <a href="#" class="btn btn-sm btn-outline btn-warning gap-2"
+          >Volunteer</a
+        >
+        <a href="#" class="btn btn-sm btn-outline btn-primary gap-2"
+          >BoothSpot</a
+        >
+        <a href="#" class="btn btn-sm btn-outline gap-2">Participants</a>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Right Side: Embedded Google Map Iframe (6 cols) -->
+    <div class="lg:col-span-6">
+      {% if location_link or location_name %}
+      <div
+        class="w-full h-100 rounded-xl overflow-hidden border border-base-300 shadow-inner bg-base-200 relative"
+      >
+        <iframe
+          src="{{ location_link | google_embed(location_name) }}"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endmacro %}

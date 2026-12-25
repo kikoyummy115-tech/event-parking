@@ -73,7 +73,8 @@ class Schedule(db.Model):
     start_date = db.Column(db.Date, nullable=False)
     end_date = db.Column(db.Date, nullable=False)
     time = db.Column(db.Time, nullable=False)
-
+    end_time = db.Column(db.Time, nullable=False)
+    
     event_id = db.Column(db.String(36), db.ForeignKey('events.id', ondelete="CASCADE"), nullable=False, index=True)
     event = db.relationship("Event", back_populates="schedules")
     

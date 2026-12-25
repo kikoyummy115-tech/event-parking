@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{% block title %}Authentication{% endblock %} | SmakJit</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    {% block head %}{% endblock %}
+  </head>
+
+  <body class="min-h-screen bg-base-200">
+    <div class="min-h-screen flex items-center justify-center px-4 py-10">
+      <div class="w-full max-w-md">
+        <!-- Brand -->
+        <div class="text-center mb-8">
+          <a href="/" class="text-3xl font-bold text-success"> SmakJit </a>
+
+          <p class="text-base-content/60 mt-2">Your events, your community.</p>
+        </div>
+
+        <!-- Authentication Card -->
+        <div class="card bg-base-100 shadow-xl border border-base-300">
+          <div class="card-body">
+            {% with messages = get_flashed_messages(with_categories=true) %} {%
+            if messages %} {% for category, message in messages %} {% set
+            alert_type = { 'success': 'alert-success', 'danger': 'alert-error',
+            'error': 'alert-error', 'warning': 'alert-warning', 'info':
+            'alert-info' }.get(category, 'alert-info') %}
+
+            <div
+              class="alert {{ alert_type }} mb-3 flash-toast transition-opacity duration-500"
+            >
+              <span>{{ message }}</span>
+            </div>
+            {% endfor %} {% endif %} {% endwith %} {% block content %}{%
+            endblock %}
+          </div>
+        </div>
+
+        <p class="text-center text-sm text-base-content/50 mt-6">
+          &copy; 2026 SmakJit. All rights reserved.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const toasts = document.querySelectorAll(".flash-toast");
+
+        toasts.forEach((toast) => {
+          setTimeout(() => {
+            toast.classList.add("opacity-0"); // Start fade out
+            setTimeout(() => toast.remove(), 500); // Remove from DOM after fade finishes
+          }, 5000); // 5000ms = 5 seconds
+        });
+      });
+    </script>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

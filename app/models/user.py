@@ -15,11 +15,20 @@ class User(UserMixin ,db.Model):
     
     image_url = db.Column(db.Text, nullable=True)
     public_id = db.Column(db.Text, nullable=True)
-
+    
+    email_verified = db.Column(db.Boolean, default=False, nullable=False)
+    submited_form = db.Column(db.Boolean, default=False, nullable=True)
+    
     events = db.relationship("Event", back_populates="user", cascade="all, delete-orphan")
     role = db.Column(db.String(100), nullable=False)
     
     
+    auth_tokens = db.relationship(
+        'AuthToken',
+        back_populates='user',
+        cascade='all, delete-orphan'
+    )
+
     @property
     def password(self):
         raise AttributeError('password is not a readable attribute')

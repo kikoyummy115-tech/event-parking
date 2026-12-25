@@ -38,8 +38,7 @@ context %} {% block content %}
 </div>
 
 <div class="p-4 m-4 grid lg:grid-cols-3 grid-cols-1 gap-4">
-  {% for event in events %} {{ event_card( id=event.id, title=event.title,
-  image_url=event.image_url ) }} {% else %}
+  {% for event in events %} {{ event_card(event) }} {% else %}
   <div class="col-span-full text-center py-10 text-gray-500">
     No events found{% if search_query %} matching "{{ search_query }}"{% endif
     %}.

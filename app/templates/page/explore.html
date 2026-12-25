@@ -104,10 +104,10 @@
           </a>
 
           <img
-            src="{% if current_user.img_url == None %}
+            src="{% if current_user.image_url == None %}
                 {{ url_for('static', filename='image/profile.png') }}
               {% else %}
-                {{ current_user.img_url }}
+                {{ current_user.image_url }}
               {% endif %}"
             class="h-10 w-10 shrink-0 rounded-full"
             alt="{{ _('Profile picture') }}"
